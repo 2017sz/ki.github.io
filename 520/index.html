@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>福建泰康医养生意人 520专属祝福</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "微软雅黑", system-ui, sans-serif;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+        .page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: opacity 0.8s ease;
+        }
+        .style0{background: linear-gradient(135deg,#a8e6cf,#88d8b0);}
+        .style1{background: linear-gradient(135deg,#ff7eb9,#7b61ff);}
+        .style2{background: linear-gradient(135deg,#4facfe,#00f2fe);}
+        .style3{background: linear-gradient(135deg,#fa709a,#fee140);}
+        .style4{background: linear-gradient(135deg,#a8e063,#56ab2f);}
+        .style5{background: linear-gradient(135deg,#c31432,#240b36);}
+
+        .hide-page {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(18px);
+            border-radius: 30px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 0 60px rgba(255,120,170,0.4);
+            animation: breathe 4s ease-in-out infinite;
+        }
+        @keyframes breathe {
+            0%,100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .big-heart {
+            font-size: 70px;
+            margin-bottom: 15px;
+            animation: beat 1s infinite alternate;
+        }
+        @keyframes beat {
+            from { transform: scale(1); }
+            to { transform: scale(1.18); }
+        }
+        .main-title {
+            font-size: 24px;
+            color: #fff;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+        .sub-title {
+            font-size: 15px;
+            color: #ffd6e5;
+            margin-bottom: 25px;
+        }
+        input {
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            background: rgba(255,255,255,0.92);
+            color: #9c2c5e;
+            margin-bottom: 18px;
+        }
+        button {
+            padding: 14px 50px;
+            border: none;
+            border-radius: 50px;
+            background: #fff;
+            color: #9c2c5e;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background: #9c2c5e;
+            color: #fff;
+            transform: scale(1.06);
+        }
+        .bless-text {
+            font-size: 17px;
+            color: #fff;
+            line-height: 2.2;
+            padding: 20px 15px;
+        }
+        .heart-fall, .petal, .star, .light, .rose, .firework, .customItem {
+            position: fixed;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .heart-fall {
+            top: -10%;
+            color: #fff;
+            opacity: 0.75;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity:1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity:0; }
+        }
+        .petal {
+            top: -10%;
+            color: #ffc8dd;
+            animation: petalFall linear infinite;
+        }
+        @keyframes petalFall {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity:1; }
+            100% { transform: translateY(100vh) translateX(80px) rotate(180deg); opacity:0; }
+        }
+        .star {
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle 2.5s infinite;
+        }
+        @keyframes twinkle {
+            0%,100% { opacity:0; }
+            50% { opacity:1; }
+        }
+        .light {
+            background: #ffe8a3;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%,100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-30px) translateX(20px); }
+        }
+        .rose{
+            font-size: 0px;
+            opacity: 0;
+            animation: roseBloom 2s ease-out forwards;
+        }
+        @keyframes roseBloom {
+            0% { font-size: 0px; opacity: 0; transform: scale(0.5); }
+            50% { font-size: 60px; opacity: 0.8; }
+            100% { font-size: 90px; opacity: 1; transform: scale(1); }
+        }
+        .firework{
+            font-size: 0;
+            opacity: 0;
+            animation: fireBlast 1.5s ease-out forwards;
+        }
+        @keyframes fireBlast {
+            0% { font-size: 0; opacity: 1; transform: scale(0.2); }
+            50% { font-size: 80px; opacity: 0.9; }
+            100% { font-size: 120px; opacity: 0; transform: scale(1.2); }
+        }
+        .customItem{
+            top:-10%;font-size:26px;opacity:0.8;
+            animation: customFall 5s linear infinite;
+        }
+        @keyframes customFall{
+            0%{transform:translateY(0) rotate(0deg);opacity:1;}
+            100%{transform:translateY(100vh) rotate(360deg);opacity:0;}
+        }
+    </style>
+</head>
+<body>
+<div class="page style1" id="page1">
+    <div class="card">
+        <div class="big-heart">❤️</div>
+        <div class="main-title">福建泰康医养生意人</div>
+        <div class="sub-title">520专属浪漫祝福</div>
+        <input type="text" id="userName" placeholder="请输入你的姓名">
+        <input type="number" id="workYear" placeholder="请输入入司年限">
+        <button onclick="goBless()">开启专属祝福</button>
+    </div>
+</div>
+
+<div class="page hide-page" id="page2">
+    <div class="card">
+        <div class="big-heart">💖</div>
+        <div class="main-title">520专属寄语</div>
+        <div class="bless-text" id="blessText"></div>
+    </div>
+</div>
+
+<script>
+// 数字转中文 支持任意：1~99 十一年、二十二、三十五
+function numberToChinese(n) {
+    if (!n) return '零';
+    const digit = ['零','一','二','三','四','五','六','七','八','九'];
+    const ten = ['','十','二十','三十','四十','五十','六十','七十','八十','九十'];
+    n = Math.floor(n);
+    if (n < 10) return digit[n];
+    let t = Math.floor(n / 10);
+    let d = n % 10;
+    if (d === 0) return ten[t];
+    if (t === 1) return '十' + digit[d];
+    return ten[t] + digit[d];
+}
+
+// 规则：
+// 0、1年 → 直接：初入泰康
+// 2年及以上 → 入司两年、入司十一年...
+function numToCnYearStr(num){
+    if(num <= 1){
+        return "初入泰康";
+    }
+    if(num <= 2){
+        return "入司两年";
+    }
+    return "入司" + numberToChinese(num) + "年";
+}
+
+// 6个档位专属图标
+const itemConfig = {
+    t0: ['🌱','🤍','🎁','✨'],
+    t1: ['🌹','🌸','💖','✨'],
+    t2: ['🎐','✈️','🎊','💕'],
+    t3: ['🌙','🌟','💐','💫'],
+    t4: ['🏆','🎇','☁️','✨'],
+    t5: ['👑','🎆','💰','🏅']
+};
+
+const wordLib = {
+    t0: [
+        "{yearStr}，结缘福建泰康医养生意人，新程启航，愿深耕医养赛道，事业顺遂，一路荣光。",
+        "{yearStr}，立足医养事业，愿在福建泰康平台乘风而上，生意兴隆，岁岁安康。",
+        "{yearStr}，投身八闽医养赛道，心怀热爱，奔赴崭新美好未来。"
+    ],
+    t1: [
+        "{yearStr}，扎根福建泰康医养生意人，初心不改，事业蒸蒸日上，一路繁花。",
+        "{yearStr}，结缘医养赛道，携手福建泰康前行，愿生意稳步攀升，深耕康养收获满满。",
+        "{yearStr}，青春逐梦医养事业，立足泰康生意人平台，不负时光，事业一路向阳。"
+    ],
+    t2: [
+        "{yearStr}，深耕福建泰康医养生意人，风雨同行共拓康养事业，客源广进，事业长青。",
+        "{yearStr}，深耕八闽医养赛道，坚守泰康生意人情怀，生意红火，岁岁安稳。",
+        "{yearStr}，以医养为事业，以泰康为平台，康养事业一路顺遂向好。"
+    ],
+    t3: [
+        "{yearStr}，扎根福建泰康医养生意人，深耕康养赛道初心不改，事业稳进，福运常伴。",
+        "{yearStr}，坚守医养行业，深耕泰康生意版图，感恩岁月沉淀，事业源远流长。",
+        "{yearStr}，时光沉淀医养情怀，立足康养赛道，行稳致远，万事顺意。"
+    ],
+    t4: [
+        "{yearStr}，深耕福建泰康医养生意人，深耕康养行业初心如磐，事业基业长青，荣光相伴。",
+        "{yearStr}，半生深耕医养赛道，扎根泰康生意人事业，风雨同舟，生意恒昌，岁月安暖。",
+        "{yearStr}，以热忱投身医养事业，坚守福建泰康平台，致敬初心坚守，事业福泽绵长。"
+    ],
+    t5: [
+        "{yearStr}，深耕福建泰康医养生意人，行业元老初心如磐，康养事业鼎盛，尊享荣光。",
+        "{yearStr}，半生奉献医养赛道，情系福建泰康生意版图，声望卓著，福寿安康。",
+        "{yearStr}，岁月峥嵘深耕康养，坚守泰康生意人初心，立足八闽大地，事业辉煌，福运绵长。"
+    ]
+};
+
+// 年限档位判断
+function getType(year){
+    if (year <= 1) return {type:'t0', cls:'style0'};
+    if (year <= 5) return {type:'t1', cls:'style1'};
+    if (year <= 10) return {type:'t2', cls:'style2'};
+    if (year <= 15) return {type:'t3', cls:'style3'};
+    if (year <= 20) return {type:'t4', cls:'style4'};
+    return {type:'t5', cls:'style5'};
+}
+
+function createCustomItems(type){
+    let list = itemConfig[type];
+    for(let i=0;i<12;i++){
+        let item = document.createElement('div');
+        item.className = 'customItem';
+        item.innerHTML = list[Math.floor(Math.random()*list.length)];
+        item.style.left = Math.random()*100 + 'vw';
+        item.style.animationDelay = Math.random()*1.5 + 's';
+        document.body.appendChild(item);
+        setTimeout(()=>item.remove(),6000);
+    }
+}
+
+function createRoseBloom(){
+    for(let i=0;i<8;i++){
+        let rose = document.createElement('div');
+        rose.className = 'rose';
+        rose.innerHTML = '🌹';
+        rose.style.left = Math.random()*100 + 'vw';
+        rose.style.top = Math.random()*100 + 'vh';
+        rose.style.animationDelay = Math.random()*0.5 + 's';
+        document.body.appendChild(rose);
+        setTimeout(()=>rose.remove(),4000);
+    }
+}
+
+function createFirework(){
+    let icons = ['✨','🎆','💥','🌟'];
+    for(let i=0;i<15;i++){
+        let fw = document.createElement('div');
+        fw.className = 'firework';
+        fw.innerHTML = icons[Math.floor(Math.random()*icons.length)];
+        fw.style.left = Math.random()*100 + 'vw';
+        fw.style.top = Math.random()*100 + 'vh';
+        fw.style.animationDelay = Math.random()*0.3 + 's';
+        document.body.appendChild(fw);
+        setTimeout(()=>fw.remove(),3000);
+    }
+}
+
+function goBless() {
+    let name = document.getElementById('userName').value.trim();
+    let y = parseFloat(document.getElementById('workYear').value);
+    if(!name){alert("请输入姓名");return;}
+    if(isNaN(y)||y<0){alert("请输入正确入司年限");return;}
+
+    let yearStr = numToCnYearStr(y);
+    let info = getType(y);
+    document.getElementById('page2').className = "page " + info.cls;
+    let arr = wordLib[info.type];
+    let txt = arr[Math.floor(Math.random()*arr.length)];
+    let blessTxt = txt.replace(/{yearStr}/g, yearStr);
+    document.getElementById('blessText').innerText = `${name}\n${blessTxt}`;
+
+    createCustomItems(info.type);
+    createRoseBloom();
+    if(y > 10){
+        setTimeout(createFirework, 300);
+    }
+
+    page1.classList.add('hide-page');
+    page2.classList.remove('hide-page');
+}
+
+function createHeart(){let d=document.createElement('div');d.className='heart-fall';let i=['❤️','💖','💗'];d.innerHTML=i[Math.floor(Math.random()*i.length)];d.style.left=Math.random()*100+'vw';d.style.fontSize=Math.random()*20+10+'px';d.style.animationDuration=Math.random()*4+2+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),6000);}
+setInterval(createHeart,200);
+
+function createPetal(){let d=document.createElement('div');d.className='petal';d.innerHTML='🌸';d.style.left=Math.random()*100+'vw';d.style.fontSize=Math.random()*18+8+'px';d.style.animationDuration=Math.random()*5+2+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),7000);}
+setInterval(createPetal,250);
+
+function createStar(){let d=document.createElement('div');d.className='star';d.style.left=Math.random()*100+'vw';d.style.top=Math.random()*100+'vh';d.style.width=d.style.height=Math.random()*3+2+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),3000);}
+setInterval(createStar,150);
+</script>
+</body>
+</html>
